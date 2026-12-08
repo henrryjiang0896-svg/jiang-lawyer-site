@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeaturedReading from '../../components/FeaturedReading.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { columnOf } from '../../lib/columns';
 
@@ -39,6 +40,8 @@ const view = articles.map((a) => ({
 
   <section class="section section--plain">
     <div class="container">
+      <FeaturedReading />
+      <h2 class="directory-heading">专题与文章归档</h2>
       <a class="series-strip series-strip--primary" href="/articles/money-legal-identity">
         <span class="series-strip__kicker">母栏目 · 跨境资金法律观察</span>
         <span class="series-strip__title">钱的法律身份</span>
@@ -73,3 +76,5 @@ const view = articles.map((a) => ({
     </div>
   </section>
 </BaseLayout>
+
+<style>.directory-heading{margin:32px 0 18px}</style>

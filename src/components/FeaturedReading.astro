@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+const articles = await getCollection('articles');
+const selection = [
+  { slug: 'corporate-bank-account-restricted-or-frozen', label: '账户受限', title: '对公账户受限，第一步查什么？', note: '先分清银行风控、司法冻结和涉案措施，再找对沟通或救济入口。' },
+  { slug: 'six-flows-compliance-map', label: '企业出海', title: '出海前，先画一张“六流合一”图', note: '把合同、货物或服务、资金和申报放在一起，看看哪一环对不上。' },
+  { slug: 'digital-rmb-earmarked-funds-risk-isolation', label: '数字人民币', title: '技术上的“专款专用”，等于风险隔离吗？', note: '区分系统如何限制资金使用，以及法律上谁有权主张这笔钱。' },
+].filter((entry) => articles.some((article) => article.slug === entry.slug));
+---
+<section class="featured-reading" id="featured-reading" aria-labelledby="featured-title">
+  <h2 id="featured-title">第一次来，从这三篇读起</h2>
+  <div class="featured-grid">
+    {selection.map(item => (
+      <a href={`/articles/${item.slug}/`}>
+        <span class="featured-label">{item.label}</span>
+        <h3>{item.title}</h3>
+        <p>{item.note}</p>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .featured-reading {padding:0 0 12px}
+  h2 {margin:0 0 22px;font-size:clamp(25px,3.2vw,34px)}
+  .featured-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,38px)}
+  a {display:block;border-top:2px solid var(--navy);padding:16px 0 14px;text-decoration:none}
+  a:hover h3, a:focus-visible h3 {text-decoration:underline;text-underline-offset:4px}
+  .featured-label {color:var(--accent);font-size:.84rem;font-weight:700}
+  h3 {margin:7px 0;font-size:1.16rem;line-height:1.5}
+  p {color:var(--muted);margin:0;font-size:.93rem;line-height:1.75}
+  @media(max-width:700px) {.featured-grid {grid-template-columns:1fr;gap:0} a {border-top:1px solid var(--line-strong)}}
+</style>

@@ -6,7 +6,7 @@ import siteConfig from '../site.config';
 
 const a = siteConfig.author;
 const allowedSources = ['/asean-supply-chain-compliance', '/cross-border-funds', ...(await getCollection('articles')).map(a => '/articles/' + a.slug)];
-const template = '问题概况（请勿填写敏感信息）：\n涉及国家或地区：\n明确期限（无则填写“暂无”）：\n\n问题类别（选填）：\n希望解决的问题（选填）：\n其他联系方式（选填）：\n从何处了解到本站（选填）：';
+const template = '问题概况（请勿填写敏感信息）：\n涉及国家或地区：\n明确期限（无则填写“暂无”）：';
 const emailHref = `mailto:${a.email}?subject=${encodeURIComponent('网站初步咨询')}&body=${encodeURIComponent(template)}`;
 const hasEmail = Boolean(a.email);
 const hasPhone = Boolean(a.phone);
@@ -34,9 +34,19 @@ const hasPhone = Boolean(a.phone);
 
   <section class="section section--plain contact-layout">
     <div class="container">
+      <section data-sources={JSON.stringify(allowedSources)} class="intake-template contact-first" aria-labelledby="template-title">
+        <h2 id="template-title">首次联系，说清三件事</h2>
+        <pre>{template}</pre>
+        <div class="contact-actions">
+          <button class="btn btn--primary" type="button" data-copy={template}>复制咨询模板</button>
+          {(hasEmail || hasPhone) && <a href="#public-contact" class="btn btn--ghost">查看公开联系方式</a>}
+        </div>
+        <p class="copy-feedback" role="status" aria-live="polite"></p>
+        <p>请暂勿发送身份证件、账户号码、合同原件或其他敏感资料。首次联系不构成委托。</p>
+      </section>
       {
         (hasEmail || hasPhone) && (
-          <div class="navy-block contact-channel">
+          <div id="public-contact" class="navy-block contact-channel">
             <div><h2>公开联系方式</h2>
             <p>可直接发送邮件，或复制下方邮箱地址。首次联系简要说明问题即可。</p>
             </div>
@@ -56,14 +66,6 @@ const hasPhone = Boolean(a.phone);
           </div>
         )
       }
-
-      <section data-sources={JSON.stringify(allowedSources)} class="intake-template" aria-labelledby="template-title">
-        <h2 id="template-title">首次咨询格式</h2>
-        <p>先填写问题概况、涉及地区和明确期限，其余选填。手机或微信内无法打开邮件应用时，可复制邮箱和格式后自行发送。</p>
-        <pre>{template}</pre>
-        <button class="btn btn--primary" type="button" data-copy={template}>复制咨询格式</button>
-        <p class="copy-feedback" role="status" aria-live="polite"></p>
-      </section>
 
       <div class="contact-brief">
         <div>
@@ -105,8 +107,9 @@ const hasPhone = Boolean(a.phone);
   const pre = section?.querySelector('pre');
   if (pre) {
     let content = pre.textContent || '';
-    if (topics.includes(topic)) content = content.replace('问题类别（选填）：', '问题类别（选填）：' + topic);
-    if (allowedSources.includes(source)) content += '\n相关页面：https://jianghenglegal.com' + source;
+    if (topics.includes(topic)) content = content + '\n问题类别：' + topic;
+    const normalizedSource = source.replace(/\/$/, '');
+    if (allowedSources.includes(normalizedSource)) content += '\n相关页面：https://jianghenglegal.com' + normalizedSource + '/';
     pre.textContent = content;
     const copy = section?.querySelector<HTMLButtonElement>('[data-copy]');
     if (copy) copy.dataset.copy = content;
@@ -127,3 +130,15 @@ const hasPhone = Boolean(a.phone);
     });
   });
 </script>
+
+<style>
+  .contact-first {margin-top:0;margin-bottom:26px}
+  .contact-actions {display:flex;flex-wrap:wrap;gap:12px}
+  .contact-actions :is(a,button) {min-height:44px}
+  .contact-hero {padding-block:26px 20px}
+  .contact-hero h1 {margin:0 0 7px}
+  .contact-hero .eyebrow {display:none}
+  .contact-hero .lead {margin-bottom:0}
+  .contact-layout {padding-top:24px}
+  @media (max-width:430px) {.contact-first pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
