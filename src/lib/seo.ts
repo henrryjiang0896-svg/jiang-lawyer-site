@@ -73,7 +73,7 @@ export function legalServiceJsonLd(): Json {
   if (name) {
     ls.provider = { '@type': 'Person', name };
   }
-  if (siteHref) ls.url = `${siteHref}/services`;
+  if (siteHref) ls.url = `${siteHref}/services/`;
   return ls;
 }
 
@@ -108,7 +108,7 @@ export function articleJsonLd(
   if (siteHref) {
     article.mainEntityOfPage = {
       '@type': 'WebPage',
-      '@id': `${siteHref}/articles/${entry.slug}`,
+      '@id': `${siteHref}/articles/${entry.slug}/`,
     };
   }
   return article;

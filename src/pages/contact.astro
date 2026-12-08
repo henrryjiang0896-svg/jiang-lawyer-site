@@ -120,7 +120,8 @@ const hasPhone = Boolean(a.phone);
   }
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {
-      const status = button.parentElement?.querySelector('.copy-feedback');
+      const panel = button.closest('.intake-template') ?? button.parentElement;
+      const status = panel?.querySelector('.copy-feedback');
       try {
         await navigator.clipboard.writeText(button.dataset.copy || '');
         if (status) status.textContent = button.closest('.intake-template') ? '咨询格式已复制，请粘贴到邮件中填写。' : '邮箱已复制，请粘贴到邮件收件人栏。';

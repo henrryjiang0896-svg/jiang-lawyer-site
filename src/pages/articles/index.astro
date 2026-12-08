@@ -60,10 +60,18 @@ const view = articles.map((a) => ({
         <span class="series-strip__desc">围绕资金、账户、供应链与跨境税务中的常见起点，记录短而可核验的思考线索。</span>
         <span class="series-strip__arrow" aria-hidden="true">→</span>
       </a>
+      <div class="archive-filter" hidden>
+        <label>搜文章<input data-archive-query type="search" placeholder="如：银行补件、CRS、原产地" /></label>
+        <label>按主题<select data-archive-topic>
+          <option value="">全部主题</option>
+          {[...new Set(view.map(a=>a.col))].map(col=><option value={col}>{col}</option>)}
+        </select></label>
+        <p role="status" data-archive-status></p>
+      </div>
       <div class="dir-list">
         {
           view.map((a) => (
-            <a class="dir-item" href={`/articles/${a.slug}`}>
+            <a class="dir-item" data-archive-col={a.col} href={`/articles/${a.slug}/`}>
               <span class="dir-item__col">{a.col}</span>
               <span class="dir-item__title">{a.title}</span>
               <span class="dir-item__summary">{a.summary}</span>
@@ -77,4 +85,34 @@ const view = articles.map((a) => ({
   </section>
 </BaseLayout>
 
-<style>.directory-heading{margin:32px 0 18px}</style>
+<style>
+.directory-heading{margin:32px 0 18px}
+.archive-filter:not([hidden]){display:flex;align-items:end;gap:10px 20px;flex-wrap:wrap;margin:20px 0}
+.archive-filter label{font-size:.86rem;font-weight:650;display:grid;gap:5px;flex:1 1 220px}
+.archive-filter :is(input,select){width:100%;min-height:44px;background:var(--white);color:var(--navy);font:inherit;font-size:1rem;border:1px solid var(--line-strong);border-radius:4px;padding:7px 10px}
+.archive-filter p{flex-basis:100%;font-size:.86rem;color:var(--muted);margin:0}
+[data-archive-col][hidden]{display:none}
+</style>
+<script>
+  const query = document.querySelector<HTMLInputElement>('[data-archive-query]');
+  const topic = document.querySelector<HTMLSelectElement>('[data-archive-topic]');
+  const status = document.querySelector('[data-archive-status]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-archive-col]')];
+  const norm = (s: string) => s.toLocaleLowerCase().replace(/\s+/g,'');
+  if (query && topic && status) {
+    const indexed = items.map(el => ({el, text:norm(el.textContent || '')}));
+    const filter = () => {
+      const value = norm(query.value);
+      let count = 0;
+      for (const {el,text} of indexed) {
+        el.hidden = Boolean(topic.value && el.dataset.archiveCol !== topic.value) || !text.includes(value);
+        if (!el.hidden) count++;
+      }
+      status.textContent = count ? `共 ${count} 篇文章` : '没有匹配的文章，试试其他关键词或选择全部主题。';
+    };
+    query.addEventListener('input',filter);
+    topic.addEventListener('change',filter);
+    document.querySelector('.archive-filter')?.removeAttribute('hidden');
+    filter();
+  }
+</script>

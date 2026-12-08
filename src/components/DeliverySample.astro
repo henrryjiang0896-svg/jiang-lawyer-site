@@ -1,0 +1,29 @@
+<section class="sample" aria-labelledby="sample-title" id="delivery-sample">
+  <div class="sample__heading">
+    <p class="sample__label">虚构情境 · 交付示例</p>
+    <h2 id="sample-title">第三方代付，银行要求说明：初诊会看什么？</h2>
+    <p>境内供应商与香港买方签约，款项却由另一家公司汇出。先还原事实，不把代付本身视为合规或违规的结论。</p>
+  </div>
+  <ol class="sample__map" aria-label="交易与资金涉及的三个主体">
+    <li><span>合同卖方／拟收款人</span><strong>境内供应商</strong></li>
+    <li><span>合同买方</span><strong>香港买方</strong></li>
+    <li><span>银行回单上的付款人</span><strong>第三方公司</strong></li>
+  </ol>
+  <dl class="sample__findings">
+    <div><dt>已知事实</dt><dd>合同约定的买方和回单显示的付款人不同。</dd></div>
+    <div><dt>证据缺口</dt><dd>第三方为何付款？哪一笔款对应哪一张发票和哪一次交付？</dd></div>
+    <div><dt>建议下一步</dt><dd>由销售和财务分别核对代付依据、订单及银行回单，把暂不能证实的事项列清。</dd></div>
+  </dl>
+  <p class="sample__foot">示例不涉及真实客户。实际交付范围以委托约定为准，不承诺银行审核或账户处理结果。</p>
+</section>
+<style>
+.sample{border-block:1px solid var(--line-strong);padding:26px 0;margin:24px 0;color:var(--ink)}
+.sample__heading{max-width:42em}.sample__label{color:var(--accent);font-size:.86rem;font-weight:700;margin:0 0 4px}
+h2{font-size:clamp(23px,3vw,32px);margin:0 0 7px}.sample__heading>p:last-child{margin:0}
+.sample__map,.sample__findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:20px 0;padding:0}
+.sample__map li{background:var(--accent-soft);padding:12px 15px}.sample__map strong,.sample__map span{display:block}
+.sample__map span,.sample__foot{font-size:.83rem;color:var(--muted)}
+.sample__findings div{border-top:1px solid var(--line-strong);padding-top:8px}.sample__findings dt{font-weight:700;color:var(--navy)}.sample__findings dd{margin:0;line-height:1.7}
+.sample__foot{margin:0}
+@media(max-width:650px){.sample__map,.sample__findings{grid-template-columns:1fr;gap:7px}}
+</style>

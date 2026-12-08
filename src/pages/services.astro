@@ -1,5 +1,6 @@
 ---
 import ContactCTA from '../components/ContactCta.astro';
+import DeliverySample from '../components/DeliverySample.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import siteConfig from '../site.config';
@@ -8,6 +9,7 @@ const d = siteConfig.display;
 ---
 
 <BaseLayout
+  ogImagePath="/images/share/services.png"
   title="服务与能力"
   description="江恒律师可提供的跨境资金、数字人民币、银行尽调与账户风险、跨境税务和供应链交易专业支持，以及工作成果与交付边界说明。"
   canonicalPath="/services"
@@ -26,6 +28,7 @@ const d = siteConfig.display;
       </p>
     </div>
   </section>
+  <div class="container"><DeliverySample /></div>
 
   <section class="section section--plain">
     <div class="container">

@@ -19,3 +19,8 @@ export function getSiteHref(): string {
   const d = (siteConfig.domain || '').trim();
   return d ? d.replace(/\/+$/, '') : '';
 }
+
+// GitHub Pages 以目录首页的带斜杠地址返回 200；静态文件保持原地址。
+export function canonicalPagePath(path: string): string {
+  return path.endsWith('/') || /\.[a-z0-9]+$/i.test(path) ? path : path + '/';
+}

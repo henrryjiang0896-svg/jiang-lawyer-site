@@ -22,7 +22,7 @@ function isActive(href: string): boolean {
       {
         nav.map((item) => (
           <a
-            href={item.href}
+            href={item.href.endsWith("/") ? item.href : item.href + "/"}
             aria-current={isActive(item.href) ? 'page' : undefined}
             class={isActive(item.href) ? 'is-active' : undefined}
           >

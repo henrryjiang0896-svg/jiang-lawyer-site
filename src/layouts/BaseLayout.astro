@@ -3,7 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 import siteConfig from '../site.config';
-import { getSiteHref } from '../lib/site';
+import { canonicalPagePath, getSiteHref } from '../lib/site';
 
 interface Props {
   title: string;
@@ -11,6 +11,7 @@ interface Props {
   canonicalPath?: string;
   jsonLd?: Record<string, any>[];
   ogType?: string;
+  ogImagePath?: string;
 }
 
 const {
@@ -19,21 +20,22 @@ const {
   canonicalPath,
   jsonLd = [],
   ogType = 'website',
+  ogImagePath = '/og.png',
 } = Astro.props;
 
 const siteHref = getSiteHref();
 const hasDomain = siteHref !== '';
 const path = canonicalPath ?? Astro.url.pathname;
-const canonical = hasDomain ? new URL(path, siteHref).toString() : '';
+const canonical = hasDomain ? new URL(canonicalPagePath(path), siteHref).toString() : '';
 const ogUrl = canonical;
-const ogImage = hasDomain ? siteHref + '/og.png' : '';
+const ogImage = hasDomain ? new URL(ogImagePath, siteHref).href : '';
 const fullTitle = `${title} · 江恒律师`;
 
 // 内联 SVG favicon（深蓝方块 + 江），避免外部依赖
 const favicon =
   'data:image/svg+xml,' +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="%2315293f"/><text x="16" y="22" font-size="16" font-family="sans-serif" fill="white" text-anchor="middle">江</text></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#15293f"/><text x="16" y="22" font-size="16" font-family="sans-serif" fill="white" text-anchor="middle">江</text></svg>'
   );
 ---
 

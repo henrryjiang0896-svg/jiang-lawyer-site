@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { getSiteHref } from '../lib/site';
+import { canonicalPagePath, getSiteHref } from '../lib/site';
 
 const STATIC_PATHS = [
   '/',
@@ -46,10 +46,10 @@ export const GET: APIRoute = async () => {
   const urls: string[] = [];
 
   for (const p of STATIC_PATHS) {
-    urls.push(`  <url><loc>${esc(BASE + p)}</loc></url>`);
+    urls.push(`  <url><loc>${esc(BASE + canonicalPagePath(p))}</loc></url>`);
   }
   for (const a of articles) {
-    urls.push(`  <url><loc>${esc(`${BASE}/articles/${a.slug}`)}</loc></url>`);
+    urls.push(`  <url><loc>${esc(BASE + canonicalPagePath(`/articles/${a.slug}`))}</loc></url>`);
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
