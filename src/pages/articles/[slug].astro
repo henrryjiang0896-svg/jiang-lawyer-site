@@ -84,6 +84,7 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
         <div class="article-meta">
           <span>{d2.penName}｜{d2.jobTitle}</span>
           <span class="dot">更新于 {d.updatedAsOf}</span>
+          <span class="dot">阅读约 {Math.max(1, Math.ceil(entry.body.replace(/\s/g, '').length / 420))} 分钟</span>
         </div>
 
         {guide && <dl class="practical-summary" aria-label="怎么用这篇文章">
@@ -185,3 +186,4 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
 </script>
 
 <style>.practical-summary{background:var(--accent-soft);padding:12px 17px;margin:18px 0;border-inline-start:2px solid var(--accent)}.practical-summary div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;padding:4px 0;font-size:.93rem}.practical-summary dt{font-weight:700;color:var(--navy)}.practical-summary dd{margin:0}@media(max-width:420px){.practical-summary div{grid-template-columns:1fr;gap:0}}</style>
+

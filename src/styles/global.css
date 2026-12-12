@@ -887,3 +887,19 @@ button.btn { cursor: pointer; font: inherit; }
 .contact-brief { margin-bottom: 40px; }
 
 .article-consultation .btn, .contact-channel .btn { white-space: normal; overflow-wrap: anywhere; }
+
+
+/* Editorial typography and navigation */
+:root {--paper:#fffefa;--accent:#175c57;--line-strong:#c5cec9;--radius:7px}
+.brand__name {letter-spacing:.045em}
+@media(min-width:961px){
+ .site-header .nav a[href="/contact/"]{background:var(--navy);color:white;padding:9px 18px;border-radius:24px}
+ .site-header .nav a[href="/contact/"]:hover{background:var(--accent)}
+}
+:focus-visible{outline:3px solid #ba713a;outline-offset:4px}
+.article-main .article-title{line-height:1.35;text-wrap:balance}
+.article-main .article-content{font-size:clamp(17px,1.35vw,19px);line-height:1.95}
+.article-content p{margin-block:1.2em}
+.article-content h2{border-top:1px solid var(--line-strong);padding-top:1.1em;margin-top:2em}
+.article-content a{text-underline-offset:.2em}
+@media print{.site-header,.site-footer,.toc{display:none!important}.article-wrap{display:block}.article-main .article-content{font-size:11pt}}

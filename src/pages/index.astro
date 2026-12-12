@@ -10,52 +10,64 @@ const articles = (await getCollection('articles')).sort((a, b) =>
 ).slice(0, 3);
 const person = personJsonLd();
 const scenarios = [
-  { title: '银行要求补件，或账户受限', desc: '先分清是谁限制了账户，再核对银行现有材料能不能解释这笔款。', href: '/cross-border-funds/' },
-  { title: '出海前，需要确认收付款和交易结构', desc: '把签约、履约、收款和申报放在同一张图里，找出容易断开的地方。', href: '/outbound-compliance/' },
-  { title: '收到境外账户或税务问询', desc: '先区分身份、余额和所得，再看哪些事实能用材料证实。', href: '/tax-crs/' },
+ ['银行要求补件，账户受限','先记下提示原文、限制范围和回复期限。分清是银行要求解释交易，还是其他机构采取了措施。','/cross-border-funds/','核对账户情况'],
+ ['出海业务即将签约','谁签合同，谁实际交货，谁收款？在第一笔款到账前，先把三方各自的责任写清楚。','/outbound-compliance/','检查交易安排'],
+ ['收到境外账户问询','先看对方问的是哪个年度、哪个账户。把本金转入、投资收益和账户余额分开列明。','/tax-crs/','梳理资金记录']
 ];
+const rays=Array.from({length:19},(_,i)=>i);
 ---
 <BaseLayout title="跨境资金与交易合规律师" description="江恒律师，执业于深圳。协助出海企业和跨境经营者处理银行补件、账户受限、跨境交易及境外资金问询。" jsonLd={[websiteJsonLd(), ...(person ? [person] : []), legalServiceJsonLd()]}>
-  <section class="front-hero">
-    <div class="container front-hero__inner">
-      <div>
-        <p class="front-identity">江恒律师｜深圳 · 跨境资金与交易合规</p>
-        <h1>跨境款项被问到时，<br />事实和证据能不能对上？</h1>
-        <p class="front-lead">我协助出海企业和跨境经营者处理银行补件、账户受限和境外资金问询。把合同、履约和资金去向放在一起核对，找出哪一步说不清、下一步该补什么。</p>
-        <div class="front-actions">
-          <a class="btn btn--primary" href="#situations">查看我能帮什么</a>
-          <a class="btn btn--ghost" href="#featured-reading">阅读代表文章</a>
-        </div>
-      </div>
-      <figure class="front-photo">
-        <img src="/images/portrait.webp" alt="江恒律师职业照" width="413" height="619" fetchpriority="high" decoding="async" />
-        <figcaption><a href="/about/">{siteConfig.author.lawFirm}</a></figcaption>
-      </figure>
-    </div>
-  </section>
 
-  <section class="container front-section" id="situations">
-    <div class="front-heading"><h2>你现在遇到的是什么问题？</h2><a href="/services/">查看全部服务</a></div>
-    <div class="front-scenarios">
-      {scenarios.map(item => (
-        <a href={item.href}><h3>{item.title}</h3><p>{item.desc}</p><span aria-hidden="true">↗</span></a>
-      ))}
-    </div>
-  </section>
-
-  <div class="container front-section front-reading"><FeaturedReading /></div>
-
-  <section class="front-method">
-    <div class="container front-method__inner">
-      <div><h2>把一笔款拆开看</h2><p>从基础交易、主体、货币和通道，一直看到控制权、合规、税务数据和争议证据。八层模型是一种核查方法，不是结果承诺。</p></div>
-      <a href="/articles/money-enters-currency-enters-rules/">阅读八层审查方法</a>
-      <a href="/services/#delivery-sample">看一页交付示例</a>
-    </div>
-  </section>
-  <section class="container front-section">
-    <div class="front-heading"><h2>从银行柜台，到商事争议</h2><a href="/about/">了解执业经历</a></div>
-    <p class="front-bio">在国有银行做过一线业务，在上市供应链企业做过风控，也处理过商事诉讼。银行关心钱为什么会这样走；到了争议里，还要能用证据说明谁履了约、谁应负责。这两头，我都看。</p>
-  </section>
+<section class="bay">
+ <div class="container intro">
+  <div class="copy">
+   <p class="eyebrow">江恒律师　/　深圳</p>
+   <h1>跨境收付款，<br/>怎样说清一笔交易？</h1>
+   <p class="front-lead">我为出海企业和跨境经营者处理银行补件、账户受限与境外税务问询，从合同、履约记录和流水中找出需要解释的差异。</p>
+   <div class="front-actions"><a class="btn btn--primary" href="#situations">按问题查找服务 ↓</a><a class="example" href="#case">看一笔交易的分析 →</a></div>
+  </div>
+  <svg class="sea" viewBox="0 0 620 500" aria-hidden="true">
+   <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#84b5c6"/><stop offset=".67" stop-color="#ffebc9"/><stop offset="1" stop-color="#f9be87"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#8fbdc1"/><stop offset="1" stop-color="#154865"/></linearGradient>
+    <clipPath id="arch"><path d="M0 500V310a310 310 0 0 1 620 0v190Z"/></clipPath>
+   </defs>
+   <g clip-path="url(#arch)">
+    <path fill="url(#sky)" d="M0 0h620v500H0z"/>
+    <circle cx="430" cy="175" r="65" fill="#fff5d9"/>
+    <path fill="#aac0bc" d="M0 286l92-41 68 16 82-41 59 22 50-11 75 34 105-52 98 34v90H0Z"/>
+    <g fill="#729ba5">{Array.from({length:44},(_,i)=><rect x={i*15} y={277-(i*37%63)} width={11+i%6} height="103"/>)}
+    <path d="M119 286l12-135 12 135M488 288l7-88 7-29 7 29 5 88"/></g>
+    <path fill="url(#water)" d="M0 302h620v198H0z"/>
+    {Array.from({length:98},(_,i)=><path d={`M${i*137%620} ${309+i*43%190}h${12+i*29%99}`} stroke="#edf6ed" opacity=".28"/>)}
+    {rays.map(i=><path d={`M${397+i*17%49} ${311+i*7}h${15+i*23%58}`} stroke="#ffe1af" stroke-width="3" opacity=".74"/>)}
+    <g stroke="#123952">
+    {rays.map(i=><path d={`M${220-i*12} 296L220 ${210-i*5} ${220+i*12} 296 M${551-i*8} 296L551 ${245-i*3} ${551+i*8} 296`} fill="none" stroke-width="1.15"/>)}
+    <path d="M220 105v225M551 181v143M0 298H620" stroke-width="8"/>
+    <path d="M210 327h20M543 323h16" stroke-width="11"/></g>
+    <g class="ship"><path fill="#fff5df" d="M156 380h30v27h-30zM151 377h40v6h-40z"/>
+    <path stroke="#112d44" stroke-width="3" d="M161 386h20m-10-10v-14"/>
+    {rays.slice(0,12).map(i=><rect x={191+i%6*22} y={381+Math.floor(i/6)*13} width="21" height="12" fill={['#cc603d','#214860','#eeae62','#346b72','#c45735'][i%5]}/>)}
+    <path fill="#102f46" d="M133 403h186l28-6-19 27H146Z"/><path stroke="#ed875a" stroke-width="4" d="M146 423h182"/><path stroke="#e6f4ef" stroke-width="2" d="M55 427h278M95 432h121"/></g>
+    <path d="M294 127q9 0 14 7 5-9 15-10m6-22q7 0 10 5 3-6 11-7" stroke="#173f56" stroke-width="2" fill="none"/>
+   </g>
+  </svg>
+ </div>
+</section>
+<section class="container front-section" id="situations">
+ <div class="front-heading"><h2>你遇到了哪种情况？</h2><a href="/services/">全部服务 →</a></div>
+ <div class="front-scenarios">{scenarios.map(([title,desc,url,action],i)=><a href={url}><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p><strong>{action} →</strong></a>)}</div>
+</section>
+<section id="case"><div class="container front-section spread">
+ <div><p class="eyebrow">交易拆解　/　假设情境</p><h2>买方签了合同，<br/>钱却由另一家公司汇来。</h2><p>深圳一家出口企业收到货款，银行要求说明付款人与买方的关系。业务员说，“都是同一个集团的。”</p><p>我会接着问，买方有没有确认，这笔钱付的是哪张订单，抵的是哪一笔应收款？</p><a href="/articles/money-enters-currency-enters-rules/">阅读完整审查方法 →</a></div>
+ <div class="checks"><h3>把三份材料放在一起看</h3>
+ <details open><summary>01　合同与订单</summary><p>圈出买方全称、付款约定和订单编号。合同有没有提到第三方代付？</p></details>
+ <details><summary>02　付款指示与往来邮件</summary><p>查找买方确认代付安排的原始邮件，核对发件人身份、付款公司、金额和对应订单。</p></details>
+ <details><summary>03　汇款回单与应收明细</summary><p>按币种、金额和附言逐笔匹配。若一笔汇款对应多张发票，列明各自冲抵多少、还差多少。</p></details>
+ <a href="/services/#delivery-sample">查看交付示例 →</a></div>
+</div></section>
+<section class="container front-section bio"><img src="/images/portrait.webp" alt="江恒律师" width="154" height="185" loading="lazy"/><div><p class="eyebrow">江恒　/　{siteConfig.author.lawFirm}</p><h2>从银行柜台到商事法庭</h2><p>在银行做客户经理时，我关心客户为什么这样收款。后来做供应链金融风控，我得跟着货物和单据走。如今做律师，我还会多问一句，万一对方说这笔款与合同无关，我们手上有什么证据？</p><a href="/about/">了解我的执业经历 →</a></div></section>
+<div class="container front-section front-reading"><FeaturedReading /></div>
   <section class="container front-section">
     <div class="front-heading"><h2>近期观察</h2><a href="/articles/">进入文章中心</a></div>
     <ul class="front-latest">
@@ -71,40 +83,53 @@ const scenarios = [
 </BaseLayout>
 
 <style>
-  .front-hero {border-bottom:1px solid var(--line-strong);padding:clamp(36px,6vw,76px) 0;background:var(--paper)}
-  .front-hero__inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,260px);align-items:center;gap:clamp(34px,7vw,102px)}
-  .front-identity {font-weight:700;color:var(--accent);margin:0 0 14px;font-size:.94rem}
-  h1 {font-size:clamp(34px,4.6vw,61px);line-height:1.23;margin:0;letter-spacing:-.042em;text-wrap:balance}
-  .front-lead {margin:20px 0 24px;color:var(--muted);max-width:35em;font-size:clamp(16px,1.65vw,18px)}
-  .front-actions {display:flex;flex-wrap:wrap;gap:12px}
-  .front-actions a {min-height:44px}
-  .front-photo {margin:0}
-  .front-photo img {display:block;width:100%;height:auto;aspect-ratio:4/4.7;object-fit:cover;object-position:center 14%;border:1px solid var(--line-strong)}
-  figcaption {font-size:.8rem;margin-top:8px;color:var(--muted)}
-  .front-section {padding-block:clamp(28px,4vw,49px)}
-  .front-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;margin-bottom:18px;flex-wrap:wrap}
-  h2 {font-size:clamp(25px,3.2vw,34px);margin:0}
-  .front-heading>a,.front-method__inner>a {white-space:nowrap;text-decoration:underline;text-underline-offset:4px;font-size:.91rem}
-  .front-scenarios {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line-strong)}
-  .front-scenarios a {position:relative;padding:18px 34px 18px 18px;text-decoration:none}
-  .front-scenarios a + a {border-inline-start:1px solid var(--line-strong)}
-  .front-scenarios a:hover,.front-scenarios a:focus-visible {background:var(--accent-soft)}
-  .front-scenarios h3 {font-size:1.06rem;margin:0 0 6px}.front-scenarios p {font-size:.91rem;color:var(--muted);margin:0;line-height:1.7}
-  .front-scenarios span {position:absolute;top:16px;right:13px;color:var(--accent)}
-  .front-reading {padding-top:12px}
-  .front-method {background:var(--accent-soft);border-block:1px solid var(--line);padding:26px 0}
-  .front-method__inner,.front-invite {display:flex;align-items:center;justify-content:space-between;gap:12px 40px;flex-wrap:wrap}
-  .front-method__inner div {max-width:650px}
-  .front-method p,.front-invite p,.front-bio {margin:8px 0 0;max-width:44em}
-  .front-latest {list-style:none;padding:0;margin:0}
-  .front-latest li {display:flex;justify-content:space-between;gap:5px 20px;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--line)}
-  .front-latest time {color:var(--muted);font-size:.84rem}
-  .front-invite {padding:clamp(20px,4vw,42px);background:var(--navy);color:#e3e9ee}.front-invite h2 {color:#fff}
-  @media(max-width:700px) {
-    .front-hero__inner,.front-scenarios {grid-template-columns:1fr}
-    .front-hero__inner {gap:16px}.front-photo {display:flex;gap:12px;align-items:center}
-    .front-photo img {width:62px;aspect-ratio:1;object-position:center 15%}
-    .front-scenarios a + a {border-inline-start:0;border-top:1px solid var(--line-strong)}
-    h1 br {display:none}
-  }
+.bay{background:linear-gradient(105deg,#fbf8ef,#e9f1ef);border-bottom:1px solid var(--line)}
+.intro,.spread{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4%}
+.intro{padding-top:48px}
+.copy{padding:12px 0 48px}
+.sea{width:100%;align-self:end;display:block}
+.eyebrow{font-weight:650;color:var(--accent);font-size:14px;margin:0 0 18px}
+h1{font:700 clamp(34px,4.3vw,57px)/1.27 var(--font-display);letter-spacing:-.045em;margin:0}
+.front-lead{margin:24px 0 28px;max-width:26em;font-size:17px;line-height:1.85}
+.front-actions,.front-heading,.front-invite,.bio,.front-latest li{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.front-actions a,.front-heading a,.spread a,.bio a,strong{font-size:15px;font-weight:600}
+.front-section{padding-block:clamp(38px,5vw,70px)}
+.front-heading,.front-invite,.front-latest li{justify-content:space-between}
+.front-heading{margin-bottom:26px}
+h2{font-size:clamp(25px,3vw,36px);line-height:1.4;margin:0}
+.front-scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.front-scenarios a{border-top:2px solid var(--navy);padding:14px 0;display:flex;flex-direction:column;text-decoration:none}
+b{font:italic 26px Georgia;color:#975632}
+h3{font-size:20px;margin:12px 0 0}
+.front-scenarios p{flex:1;color:var(--muted);margin:10px 0 20px}
+.front-scenarios a:hover h3{text-decoration:underline;text-underline-offset:5px}
+#case{background:#102e43;color:#dae6e9}
+#case :is(h2,h3,summary){color:white}
+#case :is(a,.eyebrow){color:#ffce99}
+.spread{gap:9%}
+.checks h3{margin:0 0 16px}
+details{border-top:1px solid #527082}
+summary{cursor:pointer;padding:14px 0}
+details p{margin:0 0 16px}
+.checks a{display:inline-block;margin-top:14px}
+.bio{gap:5%;border-bottom:1px solid var(--line-strong)}
+.bio img{object-fit:cover;object-position:50% 10%}
+.bio div{flex:1;max-width:45em}
+.front-reading{padding-bottom:0}
+.front-latest{list-style:none;margin:0;padding:0}
+.front-latest li{border-top:1px solid var(--line-strong);padding:16px 0;gap:5px 18px}
+time{font:14px Georgia;color:var(--muted)}
+.front-invite{background:var(--navy);color:white;padding:clamp(24px,4vw,45px)}
+.front-invite h2{color:white}
+.front-invite p{margin:8px 0 0}
+@media(prefers-reduced-motion:no-preference){.ship{animation:sail 18s ease-in-out infinite alternate}@keyframes sail{to{transform:translateX(80px)}}}
+@media(max-width:820px){
+.intro,.spread,.front-scenarios{grid-template-columns:1fr;gap:24px}
+.intro{padding-top:25px}.copy{padding:0}.sea{max-width:430px;justify-self:center}
+.front-lead{margin:15px 0 20px;font-size:16px}
+.front-actions{gap:14px}.front-actions a{font-size:14px}.front-actions .btn{padding-inline:13px}
+.front-scenarios a{display:block}.front-scenarios h3{display:inline;margin-left:14px;font-size:18px}
+.bio{display:block}.bio img{float:right;width:78px;height:98px;margin:0 0 10px 12px}
+h1{font-size:clamp(29px,9vw,46px)}
+}
 </style>

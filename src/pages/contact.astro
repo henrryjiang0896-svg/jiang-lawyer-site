@@ -26,8 +26,7 @@ const hasPhone = Boolean(a.phone);
       <p class="eyebrow">咨询入口</p>
       <h1>联系咨询</h1>
       <p class="lead">
-        如您正在处理跨境税务、出海合规、账户受限或境外架构相关问题，
-        可先简要说明情况，再确认服务范围与沟通安排。
+        如果已有回复期限，请把日期写在开头。先用几句话说明情况，待确认服务范围和沟通方式后，再安排材料核对。
       </p>
     </div>
   </section>
@@ -37,6 +36,7 @@ const hasPhone = Boolean(a.phone);
       <section data-sources={JSON.stringify(allowedSources)} class="intake-template contact-first" aria-labelledby="template-title">
         <h2 id="template-title">首次联系，说清三件事</h2>
         <pre>{template}</pre>
+        <details><summary style="cursor:pointer;padding:12px 0">参考写法（虚构示例）</summary><p>银行要求周五前回复。我们从深圳出口设备给新加坡买方，货款由其香港关联公司汇出。银行要求说明两家公司之间的关系。我们有订单和汇款回单，想请您协助核对还缺哪些材料。</p></details>
         <div class="contact-actions">
           <button class="btn btn--primary" type="button" data-copy={template}>复制咨询模板</button>
           {(hasEmail || hasPhone) && <a href="#public-contact" class="btn btn--ghost">查看公开联系方式</a>}
@@ -143,3 +143,4 @@ const hasPhone = Boolean(a.phone);
   .contact-layout {padding-top:24px}
   @media (max-width:430px) {.contact-first pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
+
