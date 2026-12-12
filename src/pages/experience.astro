@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const matters=[
+ ['金融及数字资产商事争议','处理资金往来、OTC 交易及合作协议纠纷，结合银行流水和交易记录梳理争议焦点。','回单可以说明钱汇给了谁。如果双方有多笔交易，还要找出这次汇款对应的合同和付款指示。','disputes'],
+ ['企业账户风险管理','排查企业账户及资金链路，协助完善多主体账户管理、异常交易监测与处置机制。','一家集团共用财务团队时，谁能发起付款、谁能审批、出错后谁能调取记录？','accounts'],
+ ['Web3 企业跨境资金与 OTC 合规','围绕跨境收付及数字资产出入金，协助企业开展客户身份识别、反洗钱管理和资金隔离工作。','当合同客户、实际付款人和账户控制人不同，业务团队依据什么确认三者的关系？','trade'],
+ ['金融科技与 Web3 企业合规整改','协助企业完善业务审批流程、合规制度和内部风险处置机制，并开展员工风控培训。','一笔异常交易出现后，谁作决定、依据是什么、当时的判断能不能被复核？','accounts']
+];
+---
+<BaseLayout title="代表项目" canonicalPath="/experience" description="江恒律师公开项目经历，涵盖金融商事争议、账户风险管理、Web3 企业跨境资金合规与内部整改。">
+<div class="container record">
+<p class="eyebrow">江恒律师　 /　深圳</p><h1>代表项目</h1>
+<p>以下四类工作摘编自<a href="https://www.mankunlaw.com/lawyers/lawyer-1785827920361.html">曼昆律师事务所公开档案 ↗</a>。每项后的问题用于说明分析方法，未披露个案事实或办理结果。</p>
+{matters.map(([name,work,q,id],i)=><section><small>0{i+1}</small><div><h2>{name}</h2><p>{work}</p><aside><strong>我会关注的问题</strong><p>{q}</p></aside><a href={'/services/#'+id}>查看相关服务 →</a></div></section>)}
+<a class="btn btn--primary" href="/contact/">预约专业咨询</a>　<a href="/contact/#partners">专业机构合作 →</a>
+</div></BaseLayout>
+<style>
+.record{max-width:880px;padding-block:clamp(32px,7vw,88px)}section{display:grid;grid-template-columns:auto 1fr;gap:5%;border-top:1px solid var(--line-strong);padding:32px 0;margin-top:24px}small{font:italic 26px Georgia;color:#895431}h2{margin:0;font-size:clamp(22px,3vw,30px)}aside{background:var(--accent-soft);padding:18px 22px;margin:20px 0}aside p{margin:6px 0 0}
+</style>

@@ -23,11 +23,20 @@ const d = siteConfig.display;
       <p class="eyebrow">专业能力</p>
       <h1>服务与能力</h1>
       <p class="lead">
-        围绕一笔资金的交易背景、支付通道、账户控制、合规信息、税务归属与争议证据提供专业支持。
+        从合同签署、银行问询到追索欠款，先找到你需要处理的具体问题。
         以下列明的是可识别的工作成果，不是对账户恢复、税务处理或案件结果的承诺。
       </p>
     </div>
   </section>
+  <div class="container paths">
+ {[
+ ['accounts','银行要求补件或账户受限','记录通知原文、发出机构、受限范围和期限。区分需解释的交易与无法操作的账户功能。','通知、对应回单、订单与交付凭证','逐笔列出银行疑问、已有凭证和未能解释的差异，协助审查回复草稿。','/articles/corporate-bank-account-restricted-or-frozen/','阅读账户受限行动清单'],
+ ['trade','跨境签约与第三方付款','先确认合同买方、实际汇款人、收款人和交货对象。问清若发生退款，由谁决定退往哪里。','合同草稿、付款指示、关联关系材料、发票与订单','画出交易关系图，标注代付确认、付款完成、对账及退款条款的修改建议。','#delivery-sample','查看模拟交付示例'],
+ ['disputes','金融与商事争议','按每份合同列出应收、实收和争议金额，保留对方确认收货、对账及提出异议的原始记录。','合同、签收记录、完整流水、对账单及争议往来','核对诉请金额、责任主体和证据缺口，评估谈判、诉讼、财产保全及执行方案。','/experience/','查看争议解决经历'],
+ ['tax','境外账户与税务问询','先读通知要求说明的年度、账户和事项。分开整理本人账户间划转、本金、分红和出售资产的款项。','问询原文、年度结单、成本凭证、历史申报记录','形成按年度列示的资金变动表，标注解释依据和待核实事项，必要时与税务顾问协作。','/tax-crs/','阅读跨境税务研究']
+ ].map(([id,t,first,docs,work,link,label])=><section id={id}><h2>{t}</h2><p>{first}</p><p><b>先在本地备好</b>　{docs}</p><p><b>可委托的工作</b>　{work}</p><div><a href={link}>{label} →</a><a href={'/contact/?area='+id}>预约这类咨询 →</a></div></section>)}
+ </div>
+ <style>.paths{max-width:920px}.paths section{border-top:1px solid var(--line-strong);padding:32px 0;scroll-margin-top:100px}.paths h2{margin-top:0;font-size:clamp(23px,3vw,32px)}.paths section div{display:flex;gap:14px 32px;flex-wrap:wrap}.paths a{text-decoration:underline;text-underline-offset:5px}</style>
   <div class="container"><DeliverySample /></div>
 
   <section class="section section--plain">

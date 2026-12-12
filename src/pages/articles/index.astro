@@ -22,25 +22,27 @@ const view = articles.map((a) => ({
 ---
 
 <BaseLayout
-  title="文章中心"
+  title="研究中心"
   description="江恒律师关于跨境资金、数字人民币、银行合规、制裁、跨境税务与企业出海交易的专业文章，基于官方来源撰写并经发布前核验。"
   canonicalPath="/articles"
 >
   <div class="container">
-    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '文章中心' }]} />
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '研究中心' }]} />
   </div>
 
   <section class="page-head">
     <div class="container">
       <p class="eyebrow">专业文章</p>
-      <h1>文章中心</h1>
-      <p class="lead">以“钱如何跨越账户、国境与法律体系”为母命题，从支付、账户、制裁、税务、数据与交易证据拆解企业问题。</p>
+      <h1>研究中心</h1>
+      <p class="lead">从一笔款项出发，查看银行账户、跨境交易、税务与争议证据研究。</p>
     </div>
   </section>
 
   <section class="section section--plain">
     <div class="container">
-      <FeaturedReading />
+      <nav aria-label="按业务问题阅读" style="display:flex;gap:14px 26px;flex-wrap:wrap;margin-bottom:36px">
+ <a href="/cross-border-funds/">账户风险 ↗</a><a href="/articles/cross-border-payment-evidence-chain/">跨境支付证据 ↗</a><a href="/tax-crs/">境外税务与 CRS ↗</a><a href="/articles/digital-renminbi/">数字人民币 ↗</a><a href="/outbound-compliance/">供应链与原产地 ↗</a></nav>
+ <FeaturedReading />
       <h2 class="directory-heading">专题与文章归档</h2>
       <a class="series-strip series-strip--primary" href="/articles/money-legal-identity">
         <span class="series-strip__kicker">母栏目 · 跨境资金法律观察</span>

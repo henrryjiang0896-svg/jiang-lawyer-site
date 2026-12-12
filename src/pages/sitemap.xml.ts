@@ -5,6 +5,7 @@ import { canonicalPagePath, getSiteHref } from '../lib/site';
 const STATIC_PATHS = [
   '/',
   '/about',
+  '/experience',
   '/articles',
   '/articles/digital-renminbi',
   '/articles/money-legal-identity',
