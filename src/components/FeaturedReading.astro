@@ -8,7 +8,7 @@ const selection = [
 ].filter((entry) => articles.some((article) => article.slug === entry.slug));
 ---
 <section class="featured-reading" id="featured-reading" aria-labelledby="featured-title">
-  <h2 id="featured-title">专题选读</h2>
+  <div class="caption">SELECTED WRITING</div><h2 id="featured-title">专题选读</h2>
   <div class="featured-grid">
     {selection.map(item => (
       <a href={`/articles/${item.slug}/`}>
@@ -20,14 +20,18 @@ const selection = [
   </div>
 </section>
 <style>
+  .caption{display:flex;align-items:center;gap:14px;font:600 11px/1.6 var(--font);letter-spacing:.21em;color:var(--brass);margin:0 0 14px}
+  .caption:before{content:"";width:34px;height:1px;background:currentColor}
+  
   .featured-reading {padding:0 0 12px}
   h2 {margin:0 0 22px;font-size:clamp(25px,3.2vw,34px)}
   .featured-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,38px)}
-  a {display:block;border-top:2px solid var(--navy);padding:16px 0 14px;text-decoration:none}
+  a {display:block;border-top:1px solid var(--navy);padding:16px 0 14px;text-decoration:none}
   a:hover h3, a:focus-visible h3 {text-decoration:underline;text-underline-offset:4px}
   .featured-label {color:var(--accent);font-size:.84rem;font-weight:700}
-  h3 {margin:7px 0;font-size:1.16rem;line-height:1.5}
+  h3 {margin:7px 0;font:700 clamp(20px,1.8vw,24px)/1.5 var(--font-display)}
   p {color:var(--muted);margin:0;font-size:.93rem;line-height:1.75}
   @media(max-width:700px) {.featured-grid {grid-template-columns:1fr;gap:0} a {border-top:1px solid var(--line-strong)}}
 </style>
+
 

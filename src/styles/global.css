@@ -903,3 +903,63 @@ button.btn { cursor: pointer; font: inherit; }
 .article-content h2{border-top:1px solid var(--line-strong);padding-top:1.1em;margin-top:2em}
 .article-content a{text-underline-offset:.2em}
 @media print{.site-header,.site-footer,.toc{display:none!important}.article-wrap{display:block}.article-main .article-content{font-size:11pt}}
+
+
+/* Jiang Heng Legal — shared editorial palette */
+:root{
+ --navy:#102631;--navy-700:#203e4b;--navy-900:#0b1e27;--brass:#85602e;
+ --paper:#faf9f5;--paper-2:#efebe2;--line:#e1ded4;--line-strong:#d3cdbf;
+ --accent:#735122;--accent-soft:#f1ede4;--ink:#283841;--muted:#52616a;
+ --radius:2px;--maxw:1192px;
+}
+::selection{background:#e4cfa9;color:#102631}
+.site-header{background:rgba(250,249,245,.97)}
+.site-header .brand{align-items:center;gap:12px;flex-wrap:nowrap;color:var(--navy)}
+.signature{display:flex;flex-direction:column;gap:5px;line-height:1.1;white-space:nowrap}
+.signature .brand__name{font-size:21px;letter-spacing:.13em}
+.signature .brand__tag{display:block;font:10px Georgia,serif;color:#745630;letter-spacing:.15em}
+.site-header .nav a{letter-spacing:.04em}
+.site-header .nav a.is-active:after{height:1px}
+.site-header .nav a[href="/contact/"]{border-radius:2px}
+.site-header .nav a[href="/contact/"].is-active:after{display:none}
+.btn{border-radius:2px;letter-spacing:.035em}
+.site-footer{background:#101f28;color:#c0cace;border:none;padding-block:58px 40px}
+.site-footer h4{color:#ead2a9;font:600 19px var(--font-display);letter-spacing:.035em;margin-bottom:20px}
+.site-footer a,.site-footer__contact a{color:#f1efea}
+.site-footer a:hover{color:#eac993}
+.site-footer .site-footer__disclaimer{color:#acb8bc;border-top:1px solid #45535a;padding-top:19px}
+.site-footer__links{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.site-footer__links li{font-size:13px}
+.page-head .eyebrow,.about-hero .hero__eyebrow,.record .eyebrow,.contact-hero .eyebrow,.article-kicker{color:var(--brass);letter-spacing:.14em;font-weight:600;font-size:12px}
+.page-head .eyebrow:before,.record .eyebrow:before,.contact-hero .eyebrow:before,.article-kicker:before{content:"";display:inline-block;width:32px;height:1px;background:currentColor;vertical-align:middle;margin-right:14px}
+.page-head h1,.record h1,.contact-hero h1{font-size:clamp(34px,4.2vw,56px);margin-block:10px 20px}
+.page-head,.contact-hero{padding-block:clamp(32px,5vw,68px);background:linear-gradient(110deg,#efebe1,transparent);border-bottom:1px solid var(--line)}
+.about-hero .about-hero__photo img{box-shadow:10px 10px 0 #d6c5aa}
+main .paths section{border-top:0;border-bottom:1px solid var(--line-strong);padding-block:44px}
+.paths section h2:before{display:block;color:var(--brass);font:italic 22px Georgia;margin-bottom:12px}
+.paths section:nth-child(1) h2:before{content:"01 / Banking"}
+.paths section:nth-child(2) h2:before{content:"02 / Transactions"}
+.paths section:nth-child(3) h2:before{content:"03 / Disputes"}
+.paths section:nth-child(4) h2:before{content:"04 / Tax"}
+main .record section small{color:var(--brass);font-size:clamp(29px,4vw,48px)}
+main .record section aside{border-left:2px solid #ad8951}
+.article-main .article-title{font-size:clamp(28px,3vw,42px)}
+.article-content h2{font-size:clamp(23px,2.1vw,29px)}
+.article-content blockquote{border-inline-start:3px solid #aa8550;background:var(--paper-2)}
+@media(min-width:721px) and (max-width:960px){
+ .site-header__inner{padding-inline:18px}
+ .site-header .nav{gap:15px}
+ .site-header .nav a{font-size:14px}
+}
+@media(max-width:720px){
+ .site-header .brand{gap:9px}
+ .brand svg{width:37px;height:37px}
+ .signature .brand__name{font-size:19px}
+ .signature .brand__tag{font-size:9px}
+ .site-footer{margin-top:48px;padding-block:38px}
+ .site-header .nav a{border-top:1px solid var(--line)}
+}
+@media print{
+ .site-footer{display:none}
+ .bay .image{display:none}
+}

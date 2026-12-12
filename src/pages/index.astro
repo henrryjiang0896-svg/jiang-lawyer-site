@@ -17,23 +17,38 @@ const scenarios = [
 ];
 ---
 <BaseLayout title="跨境金融、交易合规与商事争议" description="江恒律师，执业于深圳。协助企业和个人处理银行账户受限、跨境交易合规、境外资金问询与金融商事争议。" jsonLd={[websiteJsonLd(), ...(person ? [person] : []), legalServiceJsonLd()]}>
-<section class="bay"><div class="container intro">
- <div class="copy">
- <p class="eyebrow">深圳　 /　{siteConfig.author.lawFirm}</p>
- <h1>江恒律师</h1>
- <h2>跨境金融、交易合规与商事争议</h2>
- <p class="front-lead">在银行和供应链企业工作的七年里，我从放款和回款两端看交易。现在做律师，我帮客户核对资金去向、审查合同，也在发生争议时追查谁应当付款、哪些证据能支持主张。</p>
- <div class="front-actions"><a class="btn btn--primary" href="/experience/">查看代表项目 →</a><a href="/contact/">预约专业咨询 →</a></div>
- <a class="verify" href="https://www.mankunlaw.com/lawyers/lawyer-1785827920361.html">在曼昆官网核验律师身份 ↗</a>
+<section class="bay">
+ <div class="container intro">
+  <div class="image">
+   <svg viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="#e0c18d" stroke-width=".68">
+    {Array.from({length:24},(_,i)=><path d={`M${i*8-110} 630 Q ${i*6+30} ${-50+i*11} 770 ${-62+i*6}`} opacity={0.36-i*.012}/>)}
+   </svg>
+   <img class="portrait" src="/images/portrait.webp" width="413" height="619" fetchpriority="high" alt="江恒律师职业照"/>
+  </div>
+  <div class="nameplate">
+    <p class="overline">深圳　·　SHENZHEN</p>
+    <h1>江恒<span>律师</span></h1>
+    <p class="roman" lang="en">Jiang Heng</p>
+  </div>
+  <div class="copy">
+    <h2>跨境金融、交易合规与商事争议</h2>
+    <p class="front-lead">曾在国有银行和供应链企业从事金融与风控工作七年。如今，我协助企业和个人审查跨境交易、应对银行问询，处理资金往来与合同争议。</p>
+    <div class="front-actions"><a href="/experience/">查看代表项目 <span>→</span></a><a href="/contact/">预约专业咨询 <span>↗</span></a></div>
+    <a class="verify" href="https://www.mankunlaw.com/lawyers/lawyer-1785827920361.html">{siteConfig.author.lawFirm}　↗</a>
+  </div>
  </div>
- <img class="portrait" src="/images/portrait.webp" width="413" height="619" fetchpriority="high" alt="江恒律师职业照"/>
-</div></section>
+</section>
 <section class="container front-section" id="situations">
- <div class="front-heading"><h2>按问题查找服务</h2><a href="/services/">全部服务 →</a></div>
- <div class="front-scenarios">{scenarios.map(([title,desc,url,action],i)=><a href={`/services/#${url}`}><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p><strong>{action} →</strong></a>)}</div>
+ <div class="front-heading"><div><p class="overline">PRACTICE AREAS</p><h2>按问题查找服务</h2></div><a href="/services/">全部服务 →</a></div>
+ <div class="front-scenarios">{scenarios.map(([title,desc,url,action],i)=><a href={`/services/#${url}`}><div class="pict"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linejoin="round"><path d={[
+ 'M4 17L24 6l20 11H4Zm2 4h36M10 21v15m9-15v15m10-15v15m9-15v15M6 37h36M3 41h42',
+ 'M5 8h24v8M5 8v28h12m2-18h23v23H19zM10 14h13M10 19h5m-5 5h5m9 2h13l-4-4m4 10H24l4 4',
+ 'M24 5v36M13 41h22M5 13l38-3M11 13 4 29h14zm26-2-7 16h14zM4 29q7 10 14 0m12-2q7 10 14 0',
+ 'M43 24a19 19 0 1 0-38 0 19 19 0 1 0 38 0M5 24h38M24 5c-12 10-12 28 0 38 12-10 12-28 0-38ZM9 13q15 8 30 0M9 35q15-8 30 0'
+ ][i]}/></svg><b>0{i+1}</b></div><h3>{title}</h3><p>{desc}</p><strong>{action}　→</strong></a>)}</div>
 </section>
 <section id="case"><div class="container front-section spread">
- <div><p class="eyebrow">交易拆解　/　假设情境</p><h2>买方签了合同，<br/>钱却由另一家公司汇来。</h2><p>深圳一家出口企业收到货款，银行要求说明付款人与买方的关系。业务员说，“都是同一个集团的。”</p><p>我会接着问，买方有没有确认，这笔钱付的是哪张订单，抵的是哪一笔应收款？</p><a href="/articles/money-enters-currency-enters-rules/">阅读完整审查方法 →</a></div>
+ <div><p class="overline">交易拆解　 /　假设情境</p><h2>买方签了合同，<br/>钱却由另一家公司汇来。</h2><p>深圳一家出口企业收到货款，银行要求说明付款人与买方的关系。业务员说，“都是同一个集团的。”</p><p>我会接着问，买方有没有确认，这笔钱付的是哪张订单，抵的是哪一笔应收款？</p><a href="/articles/money-enters-currency-enters-rules/">阅读完整审查方法 →</a></div>
  <div class="checks"><h3>把三份材料放在一起看</h3>
  <details open><summary>01　合同与订单</summary><p>圈出买方全称、付款约定和订单编号。合同有没有提到第三方代付？</p></details>
  <details><summary>02　付款指示与往来邮件</summary><p>查找买方确认代付安排的原始邮件，核对发件人身份、付款公司、金额和对应订单。</p></details>
@@ -42,12 +57,12 @@ const scenarios = [
 </div></section>
 <div class="container front-section front-reading"><FeaturedReading /></div>
   <section class="container front-section">
-    <div class="front-heading"><h2>近期观察</h2><a href="/articles/">进入研究中心</a></div>
+    <div class="front-heading"><div><p class="overline">LATEST INSIGHTS</p><h2>近期观察</h2></div><a href="/articles/">进入研究中心</a></div>
     <ul class="front-latest">
       {articles.map(a => <li><a href={`/articles/${a.slug}/`}>{a.data.title}</a><time datetime={a.data.updatedAsOf}>{a.data.updatedAsOf}</time></li>)}
     </ul>
   </section>
-  <section class="container front-section">
+  <section class="container closing">
     <div class="front-invite">
       <div><h2>有具体的问题想先厘清？</h2><p>首次联系只需说明发生了什么、涉及哪里、有什么期限。请勿先发账户、证件或合同原件。</p></div>
       <a class="btn btn--light" href="/contact/">查看咨询方式</a>
@@ -56,55 +71,92 @@ const scenarios = [
 </BaseLayout>
 
 <style>
-.bay{background:linear-gradient(105deg,#fbf8ef,#e9f1ef);border-bottom:1px solid var(--line)}
-.intro,.spread{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4%}
-.intro{grid-template-columns:1.5fr 1fr;gap:6%;padding-block:clamp(32px,5vw,72px)}
-.portrait{width:100%;max-width:345px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 12%;justify-self:end}
-.verify{display:inline-block;margin-top:24px;font-size:14px;color:var(--muted)}
-.copy h2{font-size:clamp(21px,2.05vw,29px);margin-top:12px}
-.eyebrow{font-weight:650;color:var(--accent);font-size:14px;margin:0 0 18px}
-h1{font:700 clamp(34px,4.3vw,57px)/1.27 var(--font-display);letter-spacing:-.045em;margin:0}
-.front-lead{margin:24px 0 28px;max-width:26em;font-size:17px;line-height:1.85}
-.front-actions,.front-heading,.front-invite,.front-latest li{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.front-actions a,.front-heading a,.spread a,.bio a,strong{font-size:15px;font-weight:600}
-.front-section{padding-block:clamp(38px,5vw,70px)}
-.front-heading,.front-invite,.front-latest li{justify-content:space-between}
-.front-heading{margin-bottom:26px}
-h2{font-size:clamp(25px,3vw,36px);line-height:1.4;margin:0}
-.front-scenarios{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 5%}
-.front-scenarios a{border-top:2px solid var(--navy);padding:14px 0;display:flex;flex-direction:column;text-decoration:none}
-b{font:italic 26px Georgia;color:#975632}
-h3{font-size:20px;margin:12px 0 0}
-.front-scenarios p{flex:1;color:var(--muted);margin:10px 0 20px}
-.front-scenarios a:hover h3{text-decoration:underline;text-underline-offset:5px}
-#case{background:#102e43;color:#dae6e9}
-#case :is(h2,h3,summary){color:white}
-#case :is(a,.eyebrow){color:#ffce99}
-.spread{gap:9%}
-.checks h3{margin:0 0 16px}
-details{border-top:1px solid #527082}
-summary{cursor:pointer;padding:14px 0}
-details p{margin:0 0 16px}
+.bay{background:#101f28;overflow:hidden;color:#f8f6ef;isolation:isolate}
+.intro{position:relative;padding-block:clamp(58px,6vw,88px);background:radial-gradient(ellipse 36% 90% at 74% 42%,#626664 0%,#39454a 44%,transparent 97%)}
+.image{position:absolute;inset:0 0 0 47%;pointer-events:none}
+.image svg{position:absolute;height:100%;left:-16%;overflow:visible;mask-image:linear-gradient(to right,#000,transparent 105%)}
+.portrait{position:absolute;left:50%;transform:translateX(-50%);top:0;height:110%;width:auto;max-width:none;mask-image:linear-gradient(to right,transparent,#000 19%,#000 79%,transparent);filter:saturate(.78)}
+.nameplate,.copy{width:51%;position:relative}
+.overline{font:600 11px/1.6 var(--font);letter-spacing:.21em;color:var(--brass);display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.overline:before{content:"";width:34px;height:1px;background:currentColor}
+.bay .overline,#case .overline{color:#e1c18f}
+h1{font:600 clamp(68px,6.6vw,92px)/1.16 var(--font-display);letter-spacing:.06em;color:inherit;margin:21px 0 0}
+h1 span{font-size:.38em;letter-spacing:.15em;font-weight:400;margin-left:.4em}
+.roman{font:italic clamp(24px,2.4vw,34px)/1.3 Georgia,serif;color:#dec398;margin:4px 0 30px;letter-spacing:.035em}
+h2{font-size:clamp(27px,3vw,39px);margin:0;line-height:1.4}
+.copy h2{color:inherit;font-size:clamp(20px,2vw,28px);letter-spacing:.02em;font-weight:500}
+.front-lead{margin:16px 0 28px;max-width:28em;color:#c6d0d4;line-height:1.94;text-wrap:pretty}
+.front-actions,.front-heading,.front-invite,.pict{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.front-actions a{display:flex;align-items:center;gap:20px;padding:11px 21px;font-weight:550;background:#e9d2aa;color:#14212b;font-size:15px;border:1px solid #e9d2aa}
+.front-actions a+a{background:transparent;color:#fff;border-color:#869199}
+.front-actions a:hover{background:white;color:var(--navy);text-decoration:none}
+.front-actions span{font-size:19px;line-height:1}
+.verify{display:inline-block;margin-top:26px;font-size:13px;color:#bdc7ca;letter-spacing:.05em}
+.front-section{padding-block:clamp(48px,6.3vw,92px)}
+.front-heading,.front-invite,.pict{justify-content:space-between}
+.front-heading{margin-bottom:34px;align-items:end}
+.front-heading a,.spread a,strong{font-weight:550;font-size:14px}
+.front-scenarios{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line-strong)}
+.front-scenarios a{display:flex;flex-direction:column;padding:30px clamp(16px,2vw,30px);color:var(--navy);text-decoration:none;transition:background .25s}
+.front-scenarios a+a{border-left:1px solid var(--line-strong)}
+.pict{color:var(--brass)}
+b{font:italic 19px Georgia;color:#837359}
+h3{font:700 clamp(19px,1.5vw,22px)/1.5 var(--font-display);margin:22px 0 0;letter-spacing:-.03em}
+.front-scenarios p{flex:1;font-size:15px;line-height:1.8;color:var(--muted);margin:12px 0 24px}
+.front-scenarios a:hover{background:var(--paper-2)}
+.front-scenarios a:hover strong{color:var(--brass)}
+#case{background:#eae6db;color:#354552}
+.spread{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
+#case .overline{color:var(--brass)}
+.spread h2{font-size:clamp(25px,2.55vw,36px)}
+.spread a{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#a98859}
+.checks{background:var(--paper);padding:clamp(22px,3vw,42px);border-top:3px solid var(--brass)}
+.checks h3{margin:0 0 18px}
+details{border-top:1px solid var(--line-strong)}
+summary{cursor:pointer;list-style:none;padding:15px 0;color:var(--navy);font-weight:550}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--brass);font:22px Georgia}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 16px;color:var(--muted);font-size:15px}
 .checks a{display:inline-block;margin-top:14px}
-
-
-
 .front-reading{padding-bottom:0}
 .front-latest{list-style:none;margin:0;padding:0}
-.front-latest li{border-top:1px solid var(--line-strong);padding:16px 0;gap:5px 18px}
-time{font:14px Georgia;color:var(--muted)}
-.front-invite{background:var(--navy);color:white;padding:clamp(24px,4vw,45px)}
-.front-invite h2{color:white}
-.front-invite p{margin:8px 0 0}
-@media(max-width:820px){
-.intro,.spread,.front-scenarios{grid-template-columns:1fr;gap:24px}
-.intro{padding-top:25px}.copy{padding:0}.portrait{grid-row:1;width:112px;justify-self:start;aspect-ratio:1}.intro{gap:15px}.verify{margin-top:16px}
-.front-lead{margin:15px 0 20px;font-size:16px}
-.front-actions{gap:14px}.front-actions a{font-size:14px}.front-actions .btn{padding-inline:13px}
-.front-scenarios a{display:block}.front-scenarios h3{display:inline;margin-left:14px;font-size:18px}
-
-h1{font-size:clamp(29px,9vw,46px)}
+.front-latest li{display:grid;grid-template-columns:120px 1fr auto;align-items:baseline;gap:12px;border-top:1px solid var(--line-strong);padding:22px 0}
+.front-latest li:after{content:"↗";color:var(--brass)}
+.front-latest a{font:600 clamp(18px,1.65vw,23px)/1.55 var(--font-display)}
+time{order:-1;font:16px Georgia;color:var(--brass)}
+.front-invite{background:var(--navy);color:#c6d0d4;padding:clamp(26px,4vw,55px);border-left:4px solid #b29060}
+.front-invite h2{color:white;font-size:clamp(23px,2.5vw,32px)}
+.front-invite p{margin:12px 0 0;font-size:15px}
+@media(max-width:1050px){
+.front-scenarios{grid-template-columns:1fr 1fr}
+.front-scenarios a:nth-child(3){border-left:none}
+.front-scenarios a:nth-child(n+3){border-top:1px solid var(--line-strong)}
+.image{left:52%}.portrait{height:100%;top:auto;bottom:0}
+.front-actions a{padding:10px 15px;gap:12px}
 }
-@media(min-width:540px) and (max-width:820px){.intro{grid-template-columns:1fr 150px}.portrait{grid-column:2;width:150px;aspect-ratio:3/4}}
+@media(max-width:820px){
+.spread{grid-template-columns:1fr;gap:30px}
+.intro{padding-top:0;padding-bottom:36px;background:none}
+.image{inset:0 0 auto 30%;height:clamp(240px,57vw,360px);background:radial-gradient(ellipse 53% 75% at 60% 46%,#535b5c,transparent);mask-image:linear-gradient(black 62%,transparent)}
+.portrait{height:127%;top:0;left:59%}
+.nameplate{height:clamp(220px,53vw,336px);display:flex;flex-direction:column;justify-content:center;width:56%}
+h1{font-size:clamp(41px,10.5vw,72px);margin:6px 0}
+.roman{font-size:clamp(20px,4.5vw,30px);margin:0}
+.copy{width:100%}.copy h2{font-size:clamp(18px,5.5vw,26px)}
+.front-lead{font-size:15px;max-width:38em;margin:12px 0 22px}
+.verify{margin-top:20px}.front-heading{margin-bottom:22px;gap:8px}
+.overline{font-size:10px;gap:10px;letter-spacing:.15em;margin-bottom:10px}
+.overline:before{width:22px}
+.front-latest li{display:flex;flex-direction:column;gap:7px}
+.front-latest li:after{display:none}
+}
+@media(max-width:570px){
+.front-scenarios{display:block}
+.front-scenarios a{position:relative;padding:21px 0 21px 54px}
+.front-scenarios a+a{border-left:none;border-top:1px solid var(--line-strong)}
+.pict{position:absolute;top:22px;left:0}.pict svg{width:36px;height:36px}b{display:none}
+.front-scenarios h3{margin:0}.front-scenarios p{margin:5px 0 8px;font-size:14px}
+.front-actions{gap:10px}.front-actions a{font-size:14px;gap:9px;justify-content:center;flex:1;padding:11px 4px}
+}
 </style>
-
