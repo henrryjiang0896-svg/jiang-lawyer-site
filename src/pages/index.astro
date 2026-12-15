@@ -28,11 +28,10 @@ const scenarios = [
 .jh-home .overline{font:600 11px/1.6 var(--font);letter-spacing:.21em;color:var(--brass);display:flex;align-items:center;gap:14px;margin:0 0 14px}
 .jh-home .overline:before{content:"";width:34px;height:1px;background:currentColor}
 .jh-home .bay .overline,.jh-home #case .overline{color:#e1c18f}
-.jh-home h1{font:600 clamp(68px,6.6vw,92px)/1.16 var(--font-display);letter-spacing:.06em;color:inherit;margin:21px 0 0}
+.jh-home h1{font:600 clamp(68px,6.6vw,92px)/1.16 var(--font-display);letter-spacing:.06em;color:inherit;margin:21px 0 26px}
 .jh-home h1 span{font-size:.38em;letter-spacing:.15em;font-weight:400;margin-left:.4em}
-.jh-home .roman{font:italic clamp(24px,2.4vw,34px)/1.3 Georgia,serif;color:#dec398;margin:4px 0 30px;letter-spacing:.035em}
 .jh-home h2{font-size:clamp(27px,3vw,39px);margin:0;line-height:1.4}
-.jh-home .copy h2{color:inherit;font-size:clamp(20px,2vw,28px);letter-spacing:.02em;font-weight:500}
+.jh-home .copy .focus{margin:0;font-family:var(--font-display);color:inherit;font-size:clamp(20px,2vw,28px);letter-spacing:.02em;font-weight:500}
 .jh-home .front-lead{margin:16px 0 28px;max-width:28em;color:#c6d0d4;line-height:1.94;text-wrap:pretty}
 .jh-home .front-actions,.jh-home .front-heading,.jh-home .front-invite,.jh-home .pict{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .jh-home .front-actions a{display:flex;align-items:center;gap:20px;padding:11px 21px;font-weight:550;background:#e9d2aa;color:#14212b;font-size:15px;border:1px solid #e9d2aa}
@@ -69,8 +68,7 @@ const scenarios = [
 .jh-home .checks a{display:inline-block;margin-top:14px}
 .jh-home .front-reading{padding-bottom:0}
 .jh-home .front-latest{list-style:none;margin:0;padding:0}
-.jh-home .front-latest li{display:grid;grid-template-columns:120px 1fr auto;align-items:baseline;gap:12px;border-top:1px solid var(--line-strong);padding:22px 0}
-.jh-home .front-latest li:after{content:"↗";color:var(--brass)}
+.jh-home .front-latest li{display:grid;grid-template-columns:120px 1fr;align-items:baseline;gap:12px;border-top:1px solid var(--line-strong);padding:22px 0}
 .jh-home .front-latest a{font:600 clamp(18px,1.65vw,23px)/1.55 var(--font-display)}
 .jh-home time{order:-1;font:16px Georgia;color:var(--brass)}
 .jh-home .front-invite{background:var(--navy);color:#c6d0d4;padding:clamp(26px,4vw,55px);border-left:4px solid #b29060}
@@ -90,8 +88,7 @@ const scenarios = [
 .jh-home .portrait{height:127%;top:0;left:59%}
 .jh-home .nameplate{height:clamp(220px,53vw,336px);display:flex;flex-direction:column;justify-content:center;width:56%}
 .jh-home h1{font-size:clamp(41px,10.5vw,72px);margin:6px 0}
-.jh-home .roman{font-size:clamp(20px,4.5vw,30px);margin:0}
-.jh-home .copy{width:100%}.jh-home .copy h2{font-size:clamp(18px,5.5vw,26px)}
+.jh-home .copy{width:100%}.jh-home .copy .focus{margin:0;font-family:var(--font-display);font-size:clamp(18px,5.5vw,26px)}
 .jh-home .front-lead{font-size:15px;max-width:38em;margin:12px 0 22px}
 .jh-home .verify{margin-top:20px}.jh-home .front-heading{margin-bottom:22px;gap:8px}
 .jh-home .overline{font-size:10px;gap:10px;letter-spacing:.15em;margin-bottom:10px}
@@ -107,6 +104,19 @@ const scenarios = [
 .jh-home .front-scenarios h3{margin:0}.jh-home .front-scenarios p{margin:5px 0 8px;font-size:14px}
 .jh-home .front-actions{gap:10px}.jh-home .front-actions a{font-size:14px;gap:9px;justify-content:center;flex:1;padding:11px 4px}
 }
+.jh-home .verify span{color:#e8cca0;margin-right:12px}
+.jh-home .front-heading a,.jh-home .front-scenarios strong{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#b6a88d}
+.jh-home .spread h2{text-wrap:balance}
+.jh-home .trace{margin:0 0 22px;color:var(--navy);line-height:1.6;text-align:center}
+.jh-home .trace figcaption{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#59646b;margin-bottom:12px;font-size:13px}
+.jh-home .parties{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.jh-home .parties div{padding:10px 0;background:#eeeae0;border:1px solid #ddd6c9}
+.jh-home .trace small{font-size:12px;display:block;color:#58616a;margin-bottom:4px}
+.jh-home .trace b{display:block;font:600 clamp(13px,1.3vw,16px)/1.6 var(--font);color:var(--navy)}
+.jh-home .trace svg{display:block;width:100%;height:32px;color:#a38046}
+.jh-home .missing{padding:12px 8px;background:var(--navy);color:#fff;font-size:14px}
+.jh-home .missing small{color:#e9cca0}
+@media(max-width:380px){.jh-home .verify{letter-spacing:0;font-size:12px}.jh-home .checks{padding:16px}}
 </style>
 <div class="jh-home">
 <section class="bay">
@@ -118,38 +128,46 @@ const scenarios = [
    <img class="portrait" src="/images/portrait.webp" width="413" height="619" fetchpriority="high" alt="江恒律师职业照"/>
   </div>
   <div class="nameplate">
-    <p class="overline">深圳　·　SHENZHEN</p>
+    <p class="overline">深圳执业</p>
     <h1>江恒<span>律师</span></h1>
-    <p class="roman" lang="en">Jiang Heng</p>
   </div>
   <div class="copy">
-    <h2>跨境金融、交易合规与商事争议</h2>
-    <p class="front-lead">曾在国有银行和供应链企业从事金融与风控工作七年。如今，我协助企业和个人审查跨境交易、应对银行问询，处理资金往来与合同争议。</p>
-    <div class="front-actions"><a href="/experience/">查看代表项目 <span>→</span></a><a href="/contact/">预约专业咨询 <span>↗</span></a></div>
-    <a class="verify" href="https://www.mankunlaw.com/lawyers/lawyer-1785827920361.html">{siteConfig.author.lawFirm}　↗</a>
+    <p class="focus">跨境金融、交易合规与商事争议</p>
+    <p class="front-lead">我在国有银行工作了五年，后来做了两年供应链金融风控。如今，我协助企业和个人审查跨境交易、应对银行问询，处理资金往来与合同争议。</p>
+    <div class="front-actions"><a href="/experience/">查看代表项目</a><a href="/contact/">预约专业咨询</a></div>
+    <a class="verify" href="https://www.mankunlaw.com/lawyers/lawyer-1785827920361.html"><span>执业机构</span>{siteConfig.author.lawFirm} ↗</a>
   </div>
  </div>
 </section>
 <section class="container front-section" id="situations">
- <div class="front-heading"><div><p class="overline">PRACTICE AREAS</p><h2>按问题查找服务</h2></div><a href="/services/">全部服务 →</a></div>
+ <div class="front-heading"><div><h2>按问题查找服务</h2></div><a href="/services/">全部服务</a></div>
  <div class="front-scenarios">{scenarios.map(([title,desc,url,action],i)=><a href={`/services/#${url}`}><div class="pict"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linejoin="round"><path d={[
  'M4 17L24 6l20 11H4Zm2 4h36M10 21v15m9-15v15m10-15v15m9-15v15M6 37h36M3 41h42',
  'M5 8h24v8M5 8v28h12m2-18h23v23H19zM10 14h13M10 19h5m-5 5h5m9 2h13l-4-4m4 10H24l4 4',
  'M24 5v36M13 41h22M5 13l38-3M11 13 4 29h14zm26-2-7 16h14zM4 29q7 10 14 0m12-2q7 10 14 0',
  'M43 24a19 19 0 1 0-38 0 19 19 0 1 0 38 0M5 24h38M24 5c-12 10-12 28 0 38 12-10 12-28 0-38ZM9 13q15 8 30 0M9 35q15-8 30 0'
- ][i]}/></svg><b>0{i+1}</b></div><h3>{title}</h3><p>{desc}</p><strong>{action}　→</strong></a>)}</div>
+ ][i]}/></svg><b>0{i+1}</b></div><h3>{title}</h3><p>{desc}</p><strong>{action}</strong></a>)}</div>
 </section>
 <section id="case"><div class="container front-section spread">
- <div><p class="overline">交易拆解　 /　假设情境</p><h2>买方签了合同，<br/>钱却由另一家公司汇来。</h2><p>深圳一家出口企业收到货款，银行要求说明付款人与买方的关系。业务员说，“都是同一个集团的。”</p><p>我会接着问，买方有没有确认，这笔钱付的是哪张订单，抵的是哪一笔应收款？</p><a href="/articles/money-enters-currency-enters-rules/">阅读完整审查方法 →</a></div>
+ <div><p class="overline">交易拆解　 /　假设情境</p><h2>买方签了合同，钱却由另一家公司汇来。</h2><p>深圳一家出口企业收到一笔五万美元的汇款。银行问起付款人和买方的关系，业务员说，“都是同一个集团的。”</p><p>回单上的金额和订单一致，但付款人不同。我会找买方确认代付的原始邮件，看它能否把这笔汇款和这张订单对应起来。</p><a href="/articles/money-enters-currency-enters-rules/">阅读完整审查方法</a></div>
  <div class="checks"><h3>把三份材料放在一起看</h3>
+ <figure class="trace">
+   <figcaption>模拟交易 <span>订单 031　/　USD 50,000</span></figcaption>
+   <div class="parties">
+    <div><small>合同与订单</small><b>买方甲公司</b></div>
+    <div><small>银行回单</small><b>付款人乙公司</b></div>
+   </div>
+   <svg viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true"><path d="M73 0V8Q73 16 81 16H219Q227 16 227 8V0M150 16v16" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+   <div class="missing"><small>待核实 · 付款指示</small>甲公司是否指定乙公司代付订单 031？</div>
+ </figure>
  <details open><summary>01　合同与订单</summary><p>圈出买方全称、付款约定和订单编号。合同有没有提到第三方代付？</p></details>
  <details><summary>02　付款指示与往来邮件</summary><p>查找买方确认代付安排的原始邮件，核对发件人身份、付款公司、金额和对应订单。</p></details>
  <details><summary>03　汇款回单与应收明细</summary><p>按币种、金额和附言逐笔匹配。若一笔汇款对应多张发票，列明各自冲抵多少、还差多少。</p></details>
- <a href="/services/#delivery-sample">查看交付示例 →</a></div>
+ <a href="/services/#delivery-sample">查看交付示例</a></div>
 </div></section>
 <div class="container front-section front-reading"><FeaturedReading /></div>
   <section class="container front-section">
-    <div class="front-heading"><div><p class="overline">LATEST INSIGHTS</p><h2>近期观察</h2></div><a href="/articles/">进入研究中心</a></div>
+    <div class="front-heading"><div><h2>近期观察</h2></div><a href="/articles/">进入研究中心</a></div>
     <ul class="front-latest">
       {articles.map(a => <li><a href={`/articles/${a.slug}/`}>{a.data.title}</a><time datetime={a.data.updatedAsOf}>{a.data.updatedAsOf}</time></li>)}
     </ul>

@@ -937,10 +937,10 @@ button.btn { cursor: pointer; font: inherit; }
 .about-hero .about-hero__photo img{box-shadow:10px 10px 0 #d6c5aa}
 main .paths section{border-top:0;border-bottom:1px solid var(--line-strong);padding-block:44px}
 .paths section h2:before{display:block;color:var(--brass);font:italic 22px Georgia;margin-bottom:12px}
-.paths section:nth-child(1) h2:before{content:"01 / Banking"}
-.paths section:nth-child(2) h2:before{content:"02 / Transactions"}
-.paths section:nth-child(3) h2:before{content:"03 / Disputes"}
-.paths section:nth-child(4) h2:before{content:"04 / Tax"}
+.paths section:nth-child(1) h2:before{content:"01"}
+.paths section:nth-child(2) h2:before{content:"02"}
+.paths section:nth-child(3) h2:before{content:"03"}
+.paths section:nth-child(4) h2:before{content:"04"}
 main .record section small{color:var(--brass);font-size:clamp(29px,4vw,48px)}
 main .record section aside{border-left:2px solid #ad8951}
 .article-main .article-title{font-size:clamp(28px,3vw,42px)}

@@ -96,9 +96,9 @@ export const siteConfig = {
 
   // 顶部主导航（极简四项）
   nav: [
+    { label: '业务领域', href: '/services' },
     { label: '代表项目', href: '/experience' },
     { label: '研究中心', href: '/articles' },
-    { label: '业务领域', href: '/services' },
     { label: '关于江恒', href: '/about' },
     { label: '联系咨询', href: '/contact' },
   ],

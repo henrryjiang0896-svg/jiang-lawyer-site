@@ -8,7 +8,7 @@ const selection = [
 ].filter((entry) => articles.some((article) => article.slug === entry.slug));
 ---
 <section class="featured-reading" id="featured-reading" aria-labelledby="featured-title">
-  <div class="caption">SELECTED WRITING</div><h2 id="featured-title">专题选读</h2>
+  <h2 id="featured-title">专题选读</h2>
   <div class="featured-grid">
     {selection.map(item => (
       <a href={`/articles/${item.slug}/`}>
@@ -20,8 +20,6 @@ const selection = [
   </div>
 </section>
 <style>
-  .caption{display:flex;align-items:center;gap:14px;font:600 11px/1.6 var(--font);letter-spacing:.21em;color:var(--brass);margin:0 0 14px}
-  .caption:before{content:"";width:34px;height:1px;background:currentColor}
   
   .featured-reading {padding:0 0 12px}
   h2 {margin:0 0 22px;font-size:clamp(25px,3.2vw,34px)}

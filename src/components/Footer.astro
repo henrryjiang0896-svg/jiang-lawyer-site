@@ -15,14 +15,14 @@ const columns = siteConfig.columns;
       {
         hasEmail && (
           <p class="site-footer__contact">
-            公开邮箱：<a href={`mailto:${a.email}`}>{a.email}</a>
+            <span>工作邮箱</span><a href={`mailto:${a.email}`}>{a.email}</a>
+            <button type="button" id="copy-work-email" data-address={a.email}>复制邮箱</button>
+            <span role="status" id="email-status"></span>
           </p>
         )
       }
       <p class="site-footer__disclaimer">
-        本站内容仅作一般专业信息分享，不构成法律、税务、外汇、海关或投资意见，
-        也不构成委托代理关系，亦不承诺任何结果。具体事项应结合事实与发布时有效规则，
-        由具备资质的专业人士判断。
+        本站内容仅作一般专业信息分享，不构成法律、税务、外汇、海关或投资意见，也不构成委托代理关系，亦不承诺任何结果。具体事项应结合事实与发布时有效规则，由具备资质的专业人士判断。
       </p>
     </div>
     <div>
@@ -31,14 +31,34 @@ const columns = siteConfig.columns;
         {columns.map((c) => <li><a href={c.href.endsWith("/") ? c.href : c.href + "/"}>{c.label}</a></li>)}
         <li><a href="/asean-supply-chain-compliance/">东盟供应链合规评估</a></li>
         <li><a href="/articles/">研究中心</a></li><li><a href="/experience/">代表项目</a></li><li><a href="/contact/#partners">专业合作</a></li>
-        <li><a href="/services/">服务与能力</a></li>
+        <li><a href="/services/">业务领域</a></li>
         <li><a href="/about/">关于江恒</a></li>
         <li><a href="/contact/">联系咨询</a></li>
         <li><a href="/disclaimer/">隐私与免责声明</a></li>
       </ul>
     </div>
   </div>
-  <div class="container" style="color:var(--muted);font-size:12.5px;padding-top:18px;">
+  <div class="container" style="color:#acb8bc;font-size:12.5px;padding-top:18px;">
     © {year} 江恒律师。保留所有权利。
   </div>
 </footer>
+
+<style>
+.site-footer__contact{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}
+.site-footer__contact a{font-size:16px;color:white;user-select:all}
+#copy-work-email{font:inherit;color:#f1d4a8;border:1px solid #897b64;padding:7px 13px;background:transparent;cursor:pointer;min-height:42px}
+#copy-work-email:hover{color:#102631;background:#f1d4a8}
+#email-status{color:#fff}
+</style>
+<script>
+const copyMail=document.getElementById('copy-work-email');
+const message=document.getElementById('email-status');
+if(copyMail && message) copyMail.addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(copyMail.dataset.address!);
+    message.textContent='邮箱已复制';
+  }catch{
+    message.textContent='请长按或选中邮箱地址复制';
+  }
+});
+</script>
